@@ -131,7 +131,7 @@
 
   // ════════════════════════════════════════════════════ library
   const label = (o) => (lang === "ar" ? o.ar : o.en);
-  const fmtDur = (d) => (d < 10 ? d.toFixed(1) : Math.round(d)) + (lang === "ar" ? " ث" : "s");
+  const fmtDur = (d) => (d < 0.1 ? d.toFixed(2) : d < 10 ? d.toFixed(1) : Math.round(d)) + (lang === "ar" ? " ث" : "s");
 
   function renderChips() {
     const chips = $("#chips");
