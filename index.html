@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SoundForge FX — مؤثرات صوتية مجانية | Free Sound Effects</title>
+  <meta name="description" content="أكثر من 200 مؤثر صوتي مجاني للمونتاج: ووش، بوم، انتقالات، ميمز، إشعارات، ألعاب. تحميل MP3 و WAV ومولّد مؤثرات. Free sound effects for video editing: whoosh, boom, transitions, memes, UI, games. MP3 & WAV.">
+  <meta name="keywords" content="مؤثرات صوتية, مؤثرات مونتاج, sound effects, sfx, whoosh, transition sound, meme sounds, capcut sound effects, free sfx download">
+  <meta name="theme-color" content="#07070c">
+  <meta property="og:title" content="SoundForge FX — Free Sound Effects">
+  <meta property="og:description" content="200+ original free sound effects. MP3 & WAV download + sound generator.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="announce" class="announce" hidden></div>
+
+  <header class="top">
+    <div class="top-row">
+      <a class="logo" href="#" aria-label="SoundForge FX">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M4 18v-4M9 22V10M14 26V6M19 21v-10M24 24V8M28 18v-4" /></svg>
+        </span>
+        <span class="logo-text">SoundForge<b>FX</b></span>
+      </a>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="library" role="tab" data-i18n="tab_library">المكتبة</button>
+        <button class="tab" data-tab="generator" role="tab" data-i18n="tab_generator">المولّد</button>
+      </nav>
+      <button id="langBtn" class="lang" aria-label="Language">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ═════════ LIBRARY ═════════ -->
+    <section id="library" class="view active">
+      <div class="hero">
+        <h1><span data-i18n="hero_title">مؤثرات صوتية</span> <em data-i18n="hero_free">مجانية</em></h1>
+        <p id="tagline"></p>
+        <div class="stats"><span id="statCount">0</span> <span data-i18n="stat_sounds">مؤثر</span> · MP3 · WAV</div>
+      </div>
+
+      <div class="search-wrap">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" autocomplete="off" data-i18n-ph="search_ph" placeholder="ابحث: ووش، بوم، ضحك، whoosh…">
+          <button id="qClear" class="q-clear" hidden aria-label="clear">✕</button>
+        </div>
+        <div id="chips" class="chips" role="tablist"></div>
+      </div>
+
+      <div class="ad-slot" data-ad="top"></div>
+      <div id="resultInfo" class="result-info"></div>
+      <div id="list" class="list"></div>
+      <div id="empty" class="empty" hidden>
+        <div class="empty-emoji">🔍</div>
+        <p data-i18n="no_results">ما لقينا شي. جرّب كلمة ثانية أو افتح المولّد وسوّي صوتك.</p>
+      </div>
+      <div class="ad-slot" data-ad="bottom"></div>
+    </section>
+
+    <!-- ═════════ GENERATOR ═════════ -->
+    <section id="generator" class="view">
+      <div class="hero small">
+        <h1 data-i18n="gen_title">مولّد المؤثرات</h1>
+        <p data-i18n="gen_sub">اختار نوع، اضغط، وكل مرة يطلعلك صوت جديد. عدّله وحمّله.</p>
+      </div>
+      <div id="genPresets" class="gen-presets"></div>
+      <div class="gen-card">
+        <canvas id="genWave" class="gen-wave" height="120"></canvas>
+        <div class="gen-actions">
+          <button id="genPlay" class="btn primary"><span>▶</span> <b data-i18n="play">تشغيل</b></button>
+          <button id="genMutate" class="btn">🎲 <b data-i18n="mutate">تنويع</b></button>
+          <button id="genMp3" class="btn">⬇ MP3</button>
+          <button id="genWav" class="btn">⬇ WAV</button>
+        </div>
+        <div id="genControls" class="controls"></div>
+      </div>
+      <div class="ad-slot" data-ad="studio"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p id="license"></p>
+    <p id="social" class="social"></p>
+    <p class="copy">© <span id="year"></span> SoundForge FX</p>
+  </footer>
+
+  <!-- ═════════ STUDIO (edit a sound) ═════════ -->
+  <div id="studio" class="sheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title"><span id="stEmoji"></span> <b id="stName"></b></div>
+        <button class="icon-btn" data-close aria-label="close">✕</button>
+      </div>
+      <div class="trim">
+        <canvas id="stWave" height="110"></canvas>
+        <div class="trim-shade left"></div><div class="trim-shade right"></div>
+        <div class="handle left" data-h="l"></div><div class="handle right" data-h="r"></div>
+        <div class="trim-play"></div>
+      </div>
+      <div class="trim-info"><span id="stTrim"></span><span data-i18n="trim_hint">اسحب الحواف للقص</span></div>
+      <div id="stControls" class="controls"></div>
+      <div class="sheet-actions">
+        <button id="stPlay" class="btn primary">▶ <b data-i18n="preview">استماع</b></button>
+        <button id="stReset" class="btn" data-i18n="reset">إعادة ضبط</button>
+        <button id="stMp3" class="btn">⬇ MP3</button>
+        <button id="stWav" class="btn">⬇ WAV</button>
+      </div>
+      <div class="ad-slot" data-ad="studio"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="assets/lame.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
